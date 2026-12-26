@@ -1,7 +1,0 @@
-#!/bin/sh
-# Point OpenClash at the mihomo core installed by the mihomo package.
-mkdir -p /etc/openclash/core
-if [ -x /usr/libexec/mihomo ] && [ ! -e /etc/openclash/core/clash_meta ]; then
-	ln -sf /usr/libexec/mihomo /etc/openclash/core/clash_meta
-fi
-exit 0

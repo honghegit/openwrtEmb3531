@@ -43,11 +43,13 @@ images = [
 
 [rockchip.armv8]
 devices = ["smart_am40", "norco_emb-3531"]
-groups = ["base", "drivers", "cellular", "audio", "remote-access", "peripherals", "admin-tools", "lxc", "proxy"]
+groups = ["base", "drivers", "cellular", "audio", "remote-access", "peripherals", "admin-tools", "lxc"]
+# honk 运行所需的内核 TC-BPF 模块（只加在 rockchip/armv8）
+enable = ["kmod-sched-core", "kmod-sched-bpf"]
 
 [rockchip.armv8.config]
 TARGET_KERNEL_PARTSIZE = 32
-TARGET_ROOTFS_PARTSIZE = 14336
+TARGET_ROOTFS_PARTSIZE = 4096
 KERNEL_DEBUG_INFO = true
 KERNEL_DEBUG_INFO_BTF = true
 KERNEL_DEBUG_INFO_REDUCED = false

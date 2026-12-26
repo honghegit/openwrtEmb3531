@@ -47,7 +47,7 @@ groups = ["base", "drivers", "cellular", "audio", "remote-access", "peripherals"
 
 [rockchip.armv8.config]
 TARGET_KERNEL_PARTSIZE = 32
-TARGET_ROOTFS_PARTSIZE = 4096
+TARGET_ROOTFS_PARTSIZE = 14336
 KERNEL_DEBUG_INFO = true
 KERNEL_DEBUG_INFO_BTF = true
 KERNEL_DEBUG_INFO_REDUCED = false

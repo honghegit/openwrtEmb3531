@@ -1,0 +1,57 @@
+name: Build EMB-3531 firmware with honk support
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - honk
+
+permissions:
+  contents: read
+
+jobs:
+  heartbeat:
+    name: Run heartbeat tag
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Push ci-honk tag
+        run: |
+          TAG="ci-honk-${GITHUB_RUN_NUMBER}-$(git rev-parse --short HEAD)"
+          git tag "$TAG"
+          git push origin "refs/tags/$TAG"
+
+  rockchip:
+    name: Build rockchip/armv8
+    uses: ./.github/workflows/firmware-build.yml
+    with:
+      target: rockchip/armv8
+
+  publish:
+    name: Publish release
+    needs: rockchip
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: firmware-*
+          path: artifacts
+      - name: List downloaded artifacts
+        run: find artifacts -type f | sort | head -100
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -e
+          TAG="emb3531-honk-${GITHUB_RUN_NUMBER}"
+          mapfile -t FILES < <(find artifacts -type f \( -name '*.img.gz' -o -name '*.bin' -o -name '*.itb' -o -name '*.json' \) | sort)
+          printf '%s\n' "${FILES[@]}"
+          [ ${#FILES[@]} -gt 0 ] || { echo "no firmware files found"; exit 1; }
+          gh release create "$TAG" "${FILES[@]}" \
+            --title "EMB-3531 honk firmware #${GITHUB_RUN_NUMBER}" \
+            --notes "rockchip/armv8 build: kernel BTF + TC-BPF (honk-ready) and packages openclash, ssr-plus, honk-core, zerotier, ddns. Commit ${GITHUB_SHA}."

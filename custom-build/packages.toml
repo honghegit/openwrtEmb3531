@@ -154,3 +154,26 @@ LXC_KERNEL_OPTIONS = true
 LXC_BUSYBOX_OPTIONS = true
 LXC_SECCOMP = true
 LXC_NETWORKING = true
+
+# 代理与远程访问：OpenClash / SSR Plus+ / honk / ZeroTier / DDNS
+[proxy]
+enable = [
+    "luci-app-openclash",
+    "mihomo",
+    "openclash-core",
+    "luci-app-ssr-plus",
+    "luci-app-ssr-plus_INCLUDE_Shadowsocks_Libev_Client",
+    "luci-app-ssr-plus_INCLUDE_Shadowsocks_NONE_Server",
+    "honk-core",
+    "kmod-sched-core",
+    "kmod-sched-bpf",
+    "zerotier",
+    "ddns-scripts",
+    "ddns-scripts-services",
+    "luci-app-ddns",
+]
+disable = [
+    "luci-app-ssr-plus_INCLUDE_Shadowsocks_Rust_Client",
+    "luci-app-ssr-plus_INCLUDE_Shadowsocks_Rust_Server",
+    "luci-app-ssr-plus_INCLUDE_MosDNS",
+]

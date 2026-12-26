@@ -162,7 +162,6 @@ enable = [
     "mihomo",
     "openclash-core",
     "luci-app-ssr-plus",
-    "luci-app-ssr-plus_INCLUDE_Shadowsocks_Libev_Client",
     "luci-app-ssr-plus_INCLUDE_Shadowsocks_NONE_Server",
     "honk-core",
     "kmod-sched-core",

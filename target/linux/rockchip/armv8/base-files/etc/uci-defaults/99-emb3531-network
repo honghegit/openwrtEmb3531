@@ -1,0 +1,14 @@
+#!/bin/sh
+# EMB-3531: LAN eth1 with static 192.168.11.1/24; WAN eth2 as PPPoE.
+[ "$(cat /tmp/sysinfo/board_name 2>/dev/null)" = "norco,emb-3531" ] || exit 0
+
+uci set network.lan.device='br-lan'
+uci set network.lan.proto='static'
+uci set network.lan.ipaddr='192.168.11.1'
+uci set network.lan.netmask='255.255.255.0'
+uci set network.wan.device='eth2'
+uci set network.wan.proto='pppoe'
+uci set network.wan.username='zsheyue'
+uci set network.wan.password='hjh5331768'
+uci commit network
+exit 0

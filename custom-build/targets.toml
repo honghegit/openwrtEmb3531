@@ -43,7 +43,7 @@ images = [
 
 [rockchip.armv8]
 devices = ["smart_am40", "norco_emb-3531"]
-groups = ["base", "drivers", "cellular", "audio", "remote-access", "peripherals", "admin-tools", "lxc"]
+groups = ["base", "drivers", "cellular", "audio", "remote-access", "peripherals", "admin-tools", "lxc", "emb-apps"]
 # honk 运行所需的内核 TC-BPF 模块（只加在 rockchip/armv8）
 enable = ["kmod-sched-core", "kmod-sched-bpf"]
 

@@ -39,7 +39,7 @@ enable = [
     # WiFi USB (RTL8188EUS) 支持
     "kmod-rtl8xxxu",
     "rtl8188eu-firmware",
-    "wpad-basic-mbedtls",
+    "wpad-mbedtls",
 
     # USB 驱动与文件系统
     "kmod-usb3",
